@@ -9,6 +9,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -49,6 +50,39 @@ def test_load_bazin_features(test_data_path):
 
     assert (sizes1 and queryable1)
     assert (sizes2 and queryable2)
+
+
+def test_update_samples_keeps_caller_query_list():
+    """update_samples must not change the list of indices it is given.
+
+    The time-domain loop counts that list after the call to decide how many
+    queried objects to save; if one entry is removed, one object per night is
+    dropped from the saved query and metrics files.
+    """
+    names = ['id', 'redshift', 'type', 'code']
+    pool = pd.DataFrame({'id': [10, 11, 12, 13, 14],
+                         'redshift': [0.1, 0.2, 0.3, 0.4, 0.5],
+                         'type': ['Ia', 'II', 'Ia', 'Ibc', 'II'],
+                         'code': [1, 2, 1, 3, 2]})
+
+    data = DataBase()
+    data.metadata_names = names
+    data.pool_metadata = pool
+    data.pool_features = np.arange(10.0).reshape(5, 2)
+    data.pool_labels = np.array([1, 0, 1, 0, 0])
+    data.train_metadata = pd.DataFrame(columns=names)
+    data.train_features = np.empty((0, 2))
+    data.train_labels = np.array([])
+    data.test_metadata = pd.DataFrame(columns=names)
+    data.validation_metadata = pd.DataFrame(columns=names)
+
+    query = [0, 2, 4]
+    data.update_samples(query, epoch=5)
+
+    assert query == [0, 2, 4]
+    assert list(data.train_metadata['id']) == [10, 12, 14]
+    assert list(data.pool_metadata['id']) == [11, 13]
+    assert [row[0] for row in data.queried_sample] == [5, 5, 5]
 
 
 if __name__ == '__main__':

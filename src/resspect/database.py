@@ -1284,6 +1284,9 @@ class DataBase:
         ntest = self.test_metadata.shape[0]
         nvalidation = self.validation_metadata.shape[0]
 
+        # work on a copy, so removing items below doesn't shrink the caller's list
+        query_indx = list(query_indx)
+
         q2 = np.copy(query_indx)
         nquery = len(q2)
 

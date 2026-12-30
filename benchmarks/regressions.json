@@ -1,1 +1,1 @@
-{"regressions": [["benchmarks.time_learn_loop('KNN', 'RandomSampling')", "graphs/Cython/branch-HEAD/build/machine-gh-runner/packaging/python-3.10/benchmarks.time_learn_loop.json", {}, 2, 0.16805081700000812, 0.14990190849999863, [[null, 1294, 0.14990190849999863, 0.16805081700000812]]]]}
+{"regressions": []}

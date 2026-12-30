@@ -517,19 +517,19 @@ class DataBase:
         if sep_files:
             # get samples labels in a separate object
             if self.train_metadata.shape[0] > 0:
-                train_labels = self.train_metadata[label_column].isin(non_anomaly_classes)
+                train_labels = self.train_metadata[label_column].isin(non_anomaly_classes).to_numpy()
                 self.train_labels = train_labels.astype(int)
 
             if self.test_metadata.shape[0] > 0:
-                test_labels = self.test_metadata[label_column].isin(non_anomaly_classes)
+                test_labels = self.test_metadata[label_column].isin(non_anomaly_classes).to_numpy()
                 self.test_labels = test_labels.astype(int)
 
             if self.validation_metadata.shape[0] > 0:
-                validation_labels = self.validation_metadata[label_column].isin(non_anomaly_classes)
+                validation_labels = self.validation_metadata[label_column].isin(non_anomaly_classes).to_numpy()
                 self.validation_labels = validation_labels.astype(int)
 
             if self.pool_metadata.shape[0] > 0:
-                pool_labels = self.pool_metadata[label_column].isin(non_anomaly_classes)
+                pool_labels = self.pool_metadata[label_column].isin(non_anomaly_classes).to_numpy()
                 self.pool_labels = pool_labels.astype(int)
 
             # identify asked to consider queryable flag
